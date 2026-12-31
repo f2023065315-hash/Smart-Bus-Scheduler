@@ -52,3 +52,13 @@ Academic Information
 Project Status
 
 Currently in the requirements analysis and documentation phase.
+
+LINKS 
+
+Jira link :
+
+https://amnach776.atlassian.net/jira/software/projects/SCRUM/summary?atlOrigin=eyJpIjoiZTAzZWNjOWNkZDkyNGFlOWFmY2E3MjMzMWIzNzk3MTYiLCJwIjoiaiJ9
+
+Figma link:
+
+https://www.figma.com/design/FbDdZq3UxgIC36lQC5vylb/SRE-Event-App.?node-id=0-1&t=sh6XHgbdEDJMANS1-1

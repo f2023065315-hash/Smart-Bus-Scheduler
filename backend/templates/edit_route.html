@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Route - Smart Bus Scheduler</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #183b56;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #183b56;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Edit Route Details</h1>
+
+        <form method="POST">
+
+            <label>Route Name</label>
+            <input
+                type="text"
+                name="route_name"
+                value="{{ route.route_name }}"
+                required
+            >
+
+            <label>Starting Location</label>
+            <input
+                type="text"
+                name="start_location"
+                value="{{ route.start_location }}"
+                required
+            >
+
+            <label>Ending Location</label>
+            <input
+                type="text"
+                name="end_location"
+                value="{{ route.end_location }}"
+                required
+            >
+
+            <label>Distance (KM)</label>
+            <input
+                type="number"
+                name="distance_km"
+                value="{{ route.distance_km }}"
+                min="0.1"
+                step="0.1"
+                required
+            >
+
+            <button type="submit">Update Route</button>
+
+        </form>
+
+        <a href="/routes">Back to Route Management</a>
+
+    </div>
+
+</body>
+</html>

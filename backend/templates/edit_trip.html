@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Trip - Smart Bus Scheduler</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #183b56;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        a {
+            color: #183b56;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Bus Scheduler</h1>
+    <h2>Edit Trip</h2>
+
+    <div class="form-container">
+
+        <form method="POST">
+
+            <label>Select Bus:</label>
+            <select name="bus_id" required>
+                {% for bus in buses %}
+                <option value="{{ bus.id }}"
+                    {% if bus.id == trip.bus_id %}selected{% endif %}>
+                    {{ bus.bus_number }} - {{ bus.bus_type }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Driver:</label>
+            <select name="driver_id" required>
+                {% for driver in drivers %}
+                <option value="{{ driver.id }}"
+                    {% if driver.id == trip.driver_id %}selected{% endif %}>
+                    {{ driver.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Select Route:</label>
+            <select name="route_id" required>
+                {% for route in routes %}
+                <option value="{{ route.id }}"
+                    {% if route.id == trip.route_id %}selected{% endif %}>
+                    {{ route.route_name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Travel Date:</label>
+            <input type="date" name="travel_date"
+                   value="{{ trip.travel_date }}" required>
+
+            <label>Departure Time:</label>
+            <input type="time" name="departure_time"
+                   value="{{ trip.departure_time }}" required>
+
+            <label>Arrival Time:</label>
+            <input type="time" name="arrival_time"
+                   value="{{ trip.arrival_time }}" required>
+
+            <button type="submit">Update Trip</button>
+
+        </form>
+
+        <a href="/trips">Back to Trips</a>
+
+    </div>
+
+</body>
+</html>

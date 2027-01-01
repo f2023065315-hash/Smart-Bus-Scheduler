@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Bus - Smart Bus Scheduler</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #183b56;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #183b56;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Edit Bus Details</h1>
+
+        <form method="POST">
+
+            <label>Bus Number</label>
+            <input
+                type="text"
+                name="bus_number"
+                value="{{ bus.bus_number }}"
+                required
+            >
+
+            <label>Bus Type</label>
+            <input
+                type="text"
+                name="bus_type"
+                value="{{ bus.bus_type }}"
+                required
+            >
+
+            <label>Passenger Capacity</label>
+            <input
+                type="number"
+                name="capacity"
+                value="{{ bus.capacity }}"
+                min="1"
+                required
+            >
+
+            <button type="submit">Update Bus</button>
+
+        </form>
+
+        <a href="/buses">Back to Bus Management</a>
+
+    </div>
+
+</body>
+</html>
